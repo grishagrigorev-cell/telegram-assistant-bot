@@ -1,0 +1,24 @@
+import os
+from aiogram import Bot, Dispatcher, types
+from aiogram.utils import executor
+
+TOKEN = os.getenv("8465189420:AAEyc4d5-ECCv5M7nX8FniEVQDijDeXApuY")
+
+bot = Bot(token=TOKEN)
+dp = Dispatcher(bot)
+
+@dp.message_handler(commands=["start"])
+async def start(message: types.Message):
+    await message.answer("Привет, Влад! Бот успешно работает на Railway.")
+
+@dp.message_handler()
+async def chat(message: types.Message):
+    await message.answer(f"Ты написал: {message.text}")
+
+if __name__ == "__main__":
+    executor.start_polling(dp, skip_updates=True)
+aiogram==2.25.1
+worker: python main.py
+# Telegram Assistant Bot
+
+## Deploy to Railway
